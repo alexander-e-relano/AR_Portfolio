@@ -1,0 +1,180 @@
+(function () {
+  "use strict";
+
+  // Add a project with one object: { title, line, href }
+  var projects = [];
+
+  var root = document.documentElement;
+  var live = document.querySelector("[data-live]");
+
+  function say(message) {
+    if (live) live.textContent = message;
+  }
+
+  var themeButtons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-choice]"));
+
+  function syncTheme(theme) {
+    var dark = theme === "dark";
+    themeButtons.forEach(function (button) {
+      var on = button.getAttribute("data-theme-choice") === theme;
+      button.setAttribute("aria-checked", on ? "true" : "false");
+      button.tabIndex = on ? 0 : -1;
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#23201c" : "#fdfbf7");
+  }
+
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (error) {
+      /* The choice still applies for this view. */
+    }
+    syncTheme(theme);
+  }
+
+  syncTheme(root.getAttribute("data-theme") || "light");
+
+  themeButtons.forEach(function (button, index) {
+    button.addEventListener("click", function () {
+      setTheme(button.getAttribute("data-theme-choice"));
+    });
+    button.addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        next = themeButtons[(index + 1) % themeButtons.length];
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        next = themeButtons[(index - 1 + themeButtons.length) % themeButtons.length];
+      }
+      if (!next) return;
+      event.preventDefault();
+      setTheme(next.getAttribute("data-theme-choice"));
+      next.focus();
+    });
+  });
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a"));
+  var sections = ["irely", "skills", "education", "contact"].map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  function setCurrent(id) {
+    navLinks.forEach(function (link) {
+      var on = link.getAttribute("href") === "#" + id;
+      if (on) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function sectionInView() {
+    var marker = 96;
+    var current = "";
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= marker) current = section.id;
+    });
+    if (current === "irely" || current === "accenture" || current === "eclaro") {
+      var accenture = document.getElementById("accenture");
+      var eclaro = document.getElementById("eclaro");
+      if (eclaro && eclaro.getBoundingClientRect().top <= marker) return "eclaro";
+      if (accenture && accenture.getBoundingClientRect().top <= marker) return "accenture";
+      return "irely";
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 3 && sections.length) {
+      return sections[sections.length - 1].id;
+    }
+    return current;
+  }
+
+  function refreshCurrent() {
+    var id = sectionInView();
+    setCurrent(id === "accenture" || id === "eclaro" ? "irely" : id);
+  }
+
+  window.addEventListener("scroll", refreshCurrent, { passive: true });
+  window.addEventListener("resize", refreshCurrent);
+  refreshCurrent();
+
+  function fallbackCopy(value) {
+    var field = document.createElement("textarea");
+    field.value = value;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.left = "-9999px";
+    document.body.appendChild(field);
+    field.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {
+      ok = false;
+    }
+    field.remove();
+    return ok;
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var label = button.textContent;
+    button.addEventListener("click", function () {
+      var value = button.getAttribute("data-copy");
+      var name = button.getAttribute("data-copy-name") || "Text";
+      function done(ok) {
+        button.textContent = ok ? "Copied" : label;
+        say(ok ? name + " copied" : name + " copy failed");
+        window.setTimeout(function () { button.textContent = label; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () { done(true); }).catch(function () {
+          done(fallbackCopy(value));
+        });
+      } else {
+        done(fallbackCopy(value));
+      }
+    });
+  });
+
+  function renderProjects() {
+    var section = document.getElementById("projects");
+    if (!section) return;
+    var list = section.querySelector("[data-project-list]");
+    list.textContent = "";
+    projects.forEach(function (item) {
+      if (!item || !item.title || !item.line || !item.href) return;
+      var li = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = item.href;
+      if (/^https?:/i.test(item.href)) link.rel = "noopener noreferrer";
+      var title = document.createElement("span");
+      title.className = "project-title";
+      title.textContent = item.title;
+      var line = document.createElement("span");
+      line.className = "project-line";
+      line.textContent = item.line;
+      link.appendChild(title);
+      link.appendChild(line);
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+    section.hidden = list.children.length === 0;
+  }
+
+  renderProjects();
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    nodes.forEach(function (node) {
+      if (node.getBoundingClientRect().top > window.innerHeight * 0.92) node.classList.add("prep");
+    });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("prep");
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14 });
+    nodes.forEach(function (node) { observer.observe(node); });
+  }
+})();

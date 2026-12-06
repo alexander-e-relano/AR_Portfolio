@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexander Evander Relano — Software Engineer</title>
+  <meta name="description" content="Software engineer who turns complex business logic into reliable, maintainable .NET systems.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fdfbf7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (prefersDark) theme = "dark";
+      } catch (error) {
+        theme = "light";
+      }
+      root.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="live" data-live aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="frame header-bar">
+      <a class="brand" href="#top">
+        <span class="brand-name">Alexander Evander Relano</span>
+        <span class="brand-role">Software Engineer</span>
+      </a>
+      <nav class="site-nav" aria-label="On this page">
+        <ul>
+          <li><a href="#irely">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="radiogroup" aria-label="Theme">
+        <button type="button" role="radio" data-theme-choice="light" aria-checked="true" aria-label="Light theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+            <path d="M12 3.5v2.2M12 18.3V20.5M3.5 12h2.2M18.3 12h2.2M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <button type="button" role="radio" data-theme-choice="dark" aria-checked="false" aria-label="Dark theme" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M15.2 4.2a7.2 7.2 0 1 0 4.4 12.2A6 6 0 0 1 15.2 4.2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section id="top" class="hero">
+      <div class="frame hero-layout">
+        <div class="hero-copy">
+          <h1>Software engineer who turns complex business logic into reliable, maintainable .NET systems.</h1>
+          <div class="intro">
+            <p>I'm a software engineer with 7+ years of experience building and supporting business applications in C#/.NET and SQL Server.</p>
+            <p>I like hard problems: tracing a bug to its root cause, understanding the data behind it, and shipping a fix that holds up.</p>
+            <p>These days I also use AI-assisted workflows to plan features and debug faster.</p>
+            <p>Away from the keyboard, I'm usually reading, and I enjoy building websites for fellow book lovers.</p>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img class="portrait-photo" src="assets/photo.jpg" alt="Portrait of Alexander Evander Relano" width="280" height="280" loading="eager" onerror="this.hidden = true">
+          <span class="initials" aria-hidden="true">AR</span>
+        </figure>
+      </div>
+    </section>
+
+    <section id="irely" class="role reveal">
+      <div class="frame">
+        <header class="role-head">
+          <div class="role-copy">
+            <h2>iRely Philippines</h2>
+            <p>I worked on the inventory module of an enterprise ERP, where costing and posting logic have to be right every time. Using C#, ASP.NET Web API, Entity Framework, and T-SQL stored procedures, I tracked down root causes and shipped fixes across 13 supported product versions. I also built features end to end with Ext JS, DevExpress Reporting, and Azure DevOps.</p>
+          </div>
+          <p class="role-meta">
+            <span class="role-title">Applications Developer, Inventory Control Module</span>
+            <span class="slash" aria-hidden="true">/</span>
+            <span class="years">2023—2026</span>
+          </p>
+        </header>
+      </div>
+    </section>
+
+    <section id="accenture" class="role reveal">
+      <div class="frame">
+        <header class="role-head">
+          <div class="role-copy">
+            <h2>Accenture</h2>
+            <p>I built and maintained enterprise web applications with Angular on the front end and C#/.NET Core on the back end. I deployed to Azure App Services and Azure Functions and worked through Azure DevOps pipelines and boards in a team delivery setting.</p>
+          </div>
+          <p class="role-meta">
+            <span class="role-title">Software Engineer</span>
+            <span class="slash" aria-hidden="true">/</span>
+            <span class="years">2021—2023</span>
+          </p>
+        </header>
+      </div>
+    </section>
+
+    <section id="eclaro" class="role reveal">
+      <div class="frame">
+        <header class="role-head">
+          <div class="role-copy">
+            <h2>Eclaro Business Solutions</h2>
+            <p>This is where my career started. I provided production support for enterprise applications, triaging incidents through to resolution, and used SQL Server data analysis to find the causes behind recurring issues. Documenting each fix built the troubleshooting habits I still rely on.</p>
+          </div>
+          <p class="role-meta">
+            <span class="role-title">Application Analyst</span>
+            <span class="slash" aria-hidden="true">/</span>
+            <span class="years">2019—2021</span>
+          </p>
+        </header>
+      </div>
+    </section>
+
+    <section id="skills" class="band reveal">
+      <div class="frame">
+        <h2>Skills</h2>
+        <ul class="tags">
+          <li>C#</li>
+          <li>.NET</li>
+          <li>.NET Core</li>
+          <li>.NET Framework</li>
+          <li>ASP.NET Web API</li>
+          <li>Entity Framework</li>
+          <li>T-SQL</li>
+          <li>SQL Server</li>
+          <li>Ext JS</li>
+          <li>Sencha</li>
+          <li>DevExpress</li>
+          <li>Angular</li>
+          <li>JavaScript</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Azure DevOps</li>
+          <li>Azure App Services</li>
+          <li>Azure Functions</li>
+          <li>Git</li>
+          <li>Liquibase</li>
+          <li>SSDT</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education" class="band reveal">
+      <div class="frame">
+        <h2>Education</h2>
+        <div class="creds">
+          <article>
+            <h3>Bachelor of Science in Information Technology</h3>
+            <p>STI College Fairview</p>
+            <p class="when">June 2016 – May 2019</p>
+          </article>
+          <article>
+            <h3>Microsoft Certified: Azure Fundamentals</h3>
+            <p>Microsoft</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="band" hidden>
+      <div class="frame">
+        <h2>Projects</h2>
+        <ul class="project-list" data-project-list></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="band reveal">
+      <div class="frame contact-block">
+        <h2>Get in touch</h2>
+        <p class="invite">Open to software engineering roles, remote or hybrid. Let's talk.</p>
+        <div class="touch">
+          <div class="touch-row">
+            <a class="pill" href="mailto:relanoalexander016@gmail.com">relanoalexander016@gmail.com</a>
+            <button type="button" class="pill copy" data-copy="relanoalexander016@gmail.com" data-copy-name="Email address">Copy</button>
+          </div>
+          <div class="touch-row">
+            <a class="pill" href="tel:+639120692111">+63 912 069 2111</a>
+            <button type="button" class="pill copy" data-copy="+63 912 069 2111" data-copy-name="Phone number">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame">
+      <p>Alexander Evander Relano · Quezon City, Metro Manila, Philippines</p>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
