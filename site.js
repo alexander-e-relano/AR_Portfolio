@@ -1,8 +1,31 @@
 (function () {
   "use strict";
 
-  // Add a project with one object: { title, line, href }
-  var projects = [];
+  // Add a project with one object: { title, line, href }.
+  // Optional: highlights (up to 3), tags, links, image: { src, alt, width, height }.
+  var projects = [
+    {
+      title: "AR Library",
+      line: "A library and inventory management system: a public browse catalog plus a staff console for circulation, receiving, and repairs.",
+      href: "https://alexander-e-relano.github.io/AR_Library_Management_System/",
+      image: {
+        src: "assets/ar-library-browse.webp",
+        alt: "AR Library browse home, with search, subject links, and the New arrivals collection.",
+        width: 1280,
+        height: 800
+      },
+      highlights: [
+        "An append-only stock ledger, so on-hand counts are derived rather than stored.",
+        "Atomic issue/return rules with automatic overdue fines and a repair queue.",
+        "Reviews, light/dark theme, and an admin-gated staff desk."
+      ],
+      tags: ["C#", ".NET 10", "Blazor WebAssembly", "xUnit", "GitHub Actions", "GitHub Pages"],
+      links: [
+        { label: "Live demo", href: "https://alexander-e-relano.github.io/AR_Library_Management_System/" },
+        { label: "Source", href: "https://github.com/alexander-e-relano/AR_Library_Management_System" }
+      ]
+    }
+  ];
 
   var root = document.documentElement;
   var live = document.querySelector("[data-live]");
@@ -55,7 +78,7 @@
   });
 
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a"));
-  var sections = ["irely", "skills", "education", "contact"].map(function (id) {
+  var sections = ["irely", "skills", "education", "projects", "contact"].map(function (id) {
     return document.getElementById(id);
   }).filter(Boolean);
 
@@ -134,6 +157,78 @@
     });
   });
 
+  function markExternal(link) {
+    if (/^https?:/i.test(link.href)) link.rel = "noopener noreferrer";
+  }
+
+  function buildProjectCard(item) {
+    var card = document.createElement("article");
+    card.className = "project-card";
+
+    if (item.image && item.image.src) {
+      var img = document.createElement("img");
+      img.className = "project-shot";
+      img.src = item.image.src;
+      img.alt = item.image.alt || "";
+      if (item.image.width) img.width = item.image.width;
+      if (item.image.height) img.height = item.image.height;
+      img.loading = "lazy";
+      card.appendChild(img);
+    }
+
+    var body = document.createElement("div");
+    body.className = "project-body";
+
+    var title = document.createElement("h3");
+    title.className = "project-title";
+    title.textContent = item.title;
+
+    var line = document.createElement("p");
+    line.className = "project-line";
+    line.textContent = item.line;
+
+    body.appendChild(title);
+    body.appendChild(line);
+
+    if (item.highlights && item.highlights.length) {
+      var highlights = document.createElement("ul");
+      highlights.className = "project-highlights";
+      item.highlights.slice(0, 3).forEach(function (text) {
+        var point = document.createElement("li");
+        point.textContent = text;
+        highlights.appendChild(point);
+      });
+      body.appendChild(highlights);
+    }
+
+    if (item.tags && item.tags.length) {
+      var tags = document.createElement("ul");
+      tags.className = "tags";
+      item.tags.forEach(function (tag) {
+        var chip = document.createElement("li");
+        chip.textContent = tag;
+        tags.appendChild(chip);
+      });
+      body.appendChild(tags);
+    }
+
+    var entries = item.links && item.links.length ? item.links : [{ label: item.title, href: item.href }];
+    var links = document.createElement("div");
+    links.className = "project-links";
+    entries.forEach(function (entry) {
+      if (!entry || !entry.href || !entry.label) return;
+      var anchor = document.createElement("a");
+      anchor.className = "pill";
+      anchor.href = entry.href;
+      anchor.textContent = entry.label;
+      markExternal(anchor);
+      links.appendChild(anchor);
+    });
+    body.appendChild(links);
+    card.appendChild(body);
+    return card;
+  }
+
   function renderProjects() {
     var section = document.getElementById("projects");
     if (!section) return;
@@ -142,21 +237,26 @@
     projects.forEach(function (item) {
       if (!item || !item.title || !item.line || !item.href) return;
       var li = document.createElement("li");
-      var link = document.createElement("a");
-      link.href = item.href;
-      if (/^https?:/i.test(item.href)) link.rel = "noopener noreferrer";
-      var title = document.createElement("span");
-      title.className = "project-title";
-      title.textContent = item.title;
-      var line = document.createElement("span");
-      line.className = "project-line";
-      line.textContent = item.line;
-      link.appendChild(title);
-      link.appendChild(line);
-      li.appendChild(link);
+      if (item.image || item.highlights || item.tags || (item.links && item.links.length)) {
+        li.appendChild(buildProjectCard(item));
+      } else {
+        var link = document.createElement("a");
+        link.href = item.href;
+        markExternal(link);
+        var title = document.createElement("span");
+        title.className = "project-title";
+        title.textContent = item.title;
+        var line = document.createElement("span");
+        line.className = "project-line";
+        line.textContent = item.line;
+        link.appendChild(title);
+        link.appendChild(line);
+        li.appendChild(link);
+      }
       list.appendChild(li);
     });
     section.hidden = list.children.length === 0;
+    refreshCurrent();
   }
 
   renderProjects();
