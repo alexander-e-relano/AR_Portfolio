@@ -182,11 +182,60 @@
     if (/^https?:/i.test(link.href)) link.rel = "noopener noreferrer";
   }
 
+  var lightbox = null;
+  var lightboxImage = null;
+  var lightboxOpener = null;
+
+  function ensureLightbox() {
+    if (lightbox) return;
+    lightbox = document.createElement("dialog");
+    lightbox.className = "lightbox";
+    var bar = document.createElement("div");
+    bar.className = "lightbox-bar";
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "lightbox-close";
+    close.textContent = "Close";
+    close.addEventListener("click", function () {
+      lightbox.close();
+    });
+    bar.appendChild(close);
+    lightboxImage = document.createElement("img");
+    lightboxImage.className = "lightbox-image";
+    lightbox.appendChild(bar);
+    lightbox.appendChild(lightboxImage);
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("close", function () {
+      lightboxImage.removeAttribute("src");
+      if (lightboxOpener && lightboxOpener.focus) lightboxOpener.focus();
+      lightboxOpener = null;
+    });
+    document.body.appendChild(lightbox);
+  }
+
+  function openLightbox(opener, source) {
+    ensureLightbox();
+    lightboxOpener = opener;
+    lightboxImage.src = source.currentSrc || source.src;
+    lightboxImage.alt = source.alt || "";
+    lightboxImage.width = source.naturalWidth || source.width || 1280;
+    lightboxImage.height = source.naturalHeight || source.height || 800;
+    lightbox.setAttribute("aria-label", source.alt || "Project image");
+    lightbox.showModal();
+    var close = lightbox.querySelector(".lightbox-close");
+    if (close) close.focus();
+  }
+
   function buildProjectCard(item) {
     var card = document.createElement("article");
     card.className = "project-card";
 
     if (item.image && item.image.src) {
+      var opener = document.createElement("button");
+      opener.type = "button";
+      opener.className = "project-shot-button";
       var img = document.createElement("img");
       img.className = "project-shot";
       img.src = item.image.src;
@@ -194,7 +243,11 @@
       if (item.image.width) img.width = item.image.width;
       if (item.image.height) img.height = item.image.height;
       img.loading = "lazy";
-      card.appendChild(img);
+      opener.appendChild(img);
+      opener.addEventListener("click", function () {
+        openLightbox(opener, img);
+      });
+      card.appendChild(opener);
     }
 
     var body = document.createElement("div");

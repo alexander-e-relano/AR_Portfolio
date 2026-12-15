@@ -429,6 +429,17 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
+.project-shot-button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+}
+
 .project-shot {
   width: 100%;
   height: auto;
@@ -436,6 +447,46 @@ h1 {
   object-fit: cover;
   object-position: top;
   border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.lightbox {
+  width: min(80rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.lightbox::backdrop {
+  background: rgba(23, 21, 18, 0.72);
+}
+
+.lightbox-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.55rem;
+}
+
+.lightbox-close {
+  min-height: 44px;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lightbox-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 7rem);
+  object-fit: contain;
   background: var(--surface);
 }
 
@@ -654,7 +705,8 @@ h1 {
   .site-header,
   .theme,
   .copy,
-  .skip {
+  .skip,
+  .lightbox {
     display: none;
   }
 
