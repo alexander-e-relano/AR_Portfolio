@@ -5,6 +5,27 @@
   // Optional: highlights (up to 3), tags, links, image: { src, alt, width, height }.
   var projects = [
     {
+      title: "AR Movie & Series Chatbot",
+      line: "A movie and series recommendation chatbot with a custom persona, sourced trivia and memes, rating and language filters, a quiz and a watchlist. Built with Blazor WebAssembly and C#, with a weekly catalog refresh and optional Gemini answers.",
+      href: "https://alexander-e-relano.github.io/AR_Movie_Series_Chatbot/",
+      image: {
+        src: "assets/ar-movie-chat.webp",
+        alt: "Mr. Poopybutthole chat after a request for something cozy, recommending Barbie and Frozen.",
+        width: 1280,
+        height: 800
+      },
+      highlights: [
+        "A chat with Mr. Poopybutthole that recommends movies and series and shares sourced trivia and memes.",
+        "A catalog of 763 titles from TVmaze, Wikidata, and Wikipedia, refreshed weekly by a C# builder through GitHub Actions.",
+        "Optional Gemini answers rephrase the grounded results and fall back to rules, plus rating and language filters, a spoiler-safe quiz, and a browser watchlist."
+      ],
+      tags: ["C#", ".NET", "Blazor WebAssembly", "GitHub Actions", "GitHub Pages", "TVmaze", "Wikidata", "Wikipedia", "Gemini API"],
+      links: [
+        { label: "Live demo", href: "https://alexander-e-relano.github.io/AR_Movie_Series_Chatbot/" },
+        { label: "Source", href: "https://github.com/alexander-e-relano/AR_Movie_Series_Chatbot" }
+      ]
+    },
+    {
       title: "AR Library",
       line: "A library and inventory management system: a public browse catalog plus a staff console for circulation, receiving, and repairs.",
       href: "https://alexander-e-relano.github.io/AR_Library_Management_System/",
