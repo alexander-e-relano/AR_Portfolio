@@ -349,7 +349,8 @@ h1 {
 }
 
 .tags li,
-.pill {
+.pill,
+.skill-pill {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -362,6 +363,50 @@ h1 {
   text-decoration: none;
 }
 
+.tags li:has(> .skill-pill) {
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+}
+
+.skill-pill {
+  border: 0;
+  cursor: pointer;
+}
+
+.skill-pill[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.skill-filter {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.skill-clear {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
+}
+
+.role.is-match,
+.project-card.is-match {
+  outline: 2px solid var(--ink);
+  outline-offset: 8px;
+}
+
+.role.is-dim,
+.project-card.is-dim {
+  opacity: 0.38;
+}
+
 .pill {
   min-height: 44px;
   padding: 0.45rem 0.95rem;
@@ -369,8 +414,14 @@ h1 {
 
 .tags li:hover,
 .pill:hover,
-.copy:hover {
+.copy:hover,
+.skill-pill:hover {
   background: var(--surface-strong);
+}
+
+.skill-pill[aria-pressed="true"]:hover {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .creds {
@@ -529,6 +580,32 @@ h1 {
   margin-top: 1.15rem;
 }
 
+.under-hood {
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.under-hood summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.under-hood ul {
+  margin: 0.2rem 0 0.35rem;
+  padding-left: 1.15rem;
+  max-width: 42rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.under-hood li + li {
+  margin-top: 0.35rem;
+}
+
 .invite {
   max-width: 36rem;
   margin-top: 0.85rem;
@@ -669,9 +746,21 @@ h1 {
   .site-nav a,
   .theme button,
   .pill,
-  .tags li {
-    transition: color 0.15s ease, background-color 0.15s ease;
+  .tags li,
+  .skill-pill,
+  .role,
+  .project-card {
+    transition: color 0.15s ease, background-color 0.15s ease, opacity 0.2s ease;
   }
+
+  .under-hood[open] ul {
+    animation: hood-in 0.2s ease;
+  }
+}
+
+@keyframes hood-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -702,27 +791,174 @@ h1 {
 }
 
 @media print {
-  .site-header,
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #fff;
+    --ink: #111;
+    --muted: #222;
+    --soft: #333;
+    --line: #ccc;
+    --surface: #f3f3f3;
+    --surface-strong: #e8e8e8;
+  }
+
+  .site-nav,
   .theme,
   .copy,
   .skip,
-  .lightbox {
+  .live,
+  .lightbox,
+  .skill-filter,
+  .project-shot-button {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 9.5pt;
+    line-height: 1.28;
+  }
+
+  .frame {
+    width: 100%;
+  }
+
+  .site-header,
+  .hero,
+  .role,
+  .band,
+  .site-footer {
+    padding: 0.35rem 0;
+  }
+
+  h1 {
+    max-width: none;
+    font-size: 16pt;
+  }
+
+  .intro {
+    margin-top: 0.4rem;
+  }
+
+  .intro p + p,
+  .role-copy p {
+    margin-top: 0.3rem;
+  }
+
+  .portrait {
     display: none;
   }
 
-  body {
-    background: #fff;
-    color: #000;
+  .pill {
+    min-height: 0;
+    padding: 0;
+    background: transparent;
   }
 
+  .touch {
+    margin-top: 0.35rem;
+    gap: 0.15rem;
+  }
+
+  .hero-layout {
+    gap: 0.8rem;
+  }
+
+  .role-head {
+    gap: 0.4rem;
+  }
+
+  .role,
+  .project-card,
+  .creds article,
+  .under-hood,
+  .contact-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .role.is-dim,
+  .project-card.is-dim,
+  .reveal,
+  .reveal.prep,
+  .reveal.in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .role.is-match,
+  .project-card.is-match {
+    outline: 0;
+  }
+
+  .project-card {
+    display: block;
+    gap: 0;
+    padding-top: 0.45rem;
+  }
+
+  .project-shot {
+    display: none;
+  }
+
+  .tags {
+    margin-top: 0.35rem;
+    gap: 0.25rem;
+  }
+
+  .tags li,
+  .skill-pill {
+    min-height: 0;
+    padding: 0.05rem 0.4rem;
+    font-size: 9pt;
+  }
+
+  .project-links a::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+
+  .under-hood summary {
+    min-height: 0;
+  }
+
+  .under-hood ul,
+  .project-highlights,
+  .under-hood ul,
+  .project-line,
   .intro p,
   .role-copy p,
   .invite,
   .creds p,
   .role-meta,
   .brand-role,
-  .project-line,
+  .site-footer {
+    color: #222 !important;
+    font-size: 9pt;
+    line-height: 1.28;
+  }
+
+  .project-highlights li + li,
+  .under-hood li + li {
+    margin-top: 0.08rem;
+  }
+
+  .project-links,
+  .project-card .tags,
+  .under-hood,
   .project-highlights {
-    color: #000;
+    margin-top: 0.3rem;
+  }
+
+  .under-hood {
+    padding-top: 0.25rem;
+  }
+
+  a {
+    color: #111;
+    text-decoration: none;
   }
 }

@@ -5,6 +5,7 @@
   // Optional: highlights (up to 3), tags, links, image: { src, alt, width, height }.
   var projects = [
     {
+      id: "chatbot",
       title: "AR Movie & Series Chatbot",
       line: "A movie and series recommendation chatbot with a custom persona, sourced trivia and memes, rating and language filters, a quiz and a watchlist. Built with Blazor WebAssembly and C#, with a weekly catalog refresh and optional Gemini answers.",
       href: "https://alexander-e-relano.github.io/AR_Movie_Series_Chatbot/",
@@ -20,12 +21,19 @@
         "Optional Gemini answers rephrase the grounded results and fall back to rules, plus rating and language filters, a spoiler-safe quiz, and a browser watchlist."
       ],
       tags: ["C#", ".NET", "Blazor WebAssembly", "GitHub Actions", "GitHub Pages", "TVmaze", "Wikidata", "Wikipedia", "Gemini API"],
+      notes: [
+        "Rules-first IChatBrain answers from the catalog. Gemini may only rephrase a grounded reply, and a missing key or a failed call falls back to those rules, so the rewrite cannot add facts.",
+        "A C# catalog builder ingests Wikidata, TVmaze, and Wikipedia. GitHub Actions refreshes that catalog every week.",
+        "The app is Blazor WebAssembly on .NET 10 and deploys as static files on GitHub Pages.",
+        "The domain suite runs 150+ xUnit tests, including the Gemini fallback and the catalog checks."
+      ],
       links: [
         { label: "Live demo", href: "https://alexander-e-relano.github.io/AR_Movie_Series_Chatbot/" },
         { label: "Source", href: "https://github.com/alexander-e-relano/AR_Movie_Series_Chatbot" }
       ]
     },
     {
+      id: "library",
       title: "AR Library",
       line: "A library and inventory management system: a public browse catalog plus a staff console for circulation, receiving, and repairs.",
       href: "https://alexander-e-relano.github.io/AR_Library_Management_System/",
@@ -41,6 +49,12 @@
         "Reviews, light/dark theme, and an admin-gated staff desk."
       ],
       tags: ["C#", ".NET 10", "Blazor WebAssembly", "xUnit", "GitHub Actions", "GitHub Pages"],
+      notes: [
+        "Stock is an append-only ledger. On-hand counts are derived from those entries, and a correction is a new ledger entry.",
+        "Issue and return check every rule before any state changes, so a copy cannot sit on two open loans.",
+        "The domain model computes overdue fines and keeps a repair queue, in a Blazor WebAssembly app on .NET 10.",
+        "An xUnit suite runs in CI, and the app deploys as static files on GitHub Pages."
+      ],
       links: [
         { label: "Live demo", href: "https://alexander-e-relano.github.io/AR_Library_Management_System/" },
         { label: "Source", href: "https://github.com/alexander-e-relano/AR_Library_Management_System" }
@@ -231,6 +245,7 @@
   function buildProjectCard(item) {
     var card = document.createElement("article");
     card.className = "project-card";
+    card.setAttribute("data-skill-target", item.id || "");
 
     if (item.image && item.image.src) {
       var opener = document.createElement("button");
@@ -299,6 +314,23 @@
       links.appendChild(anchor);
     });
     body.appendChild(links);
+
+    if (item.notes && item.notes.length) {
+      var notes = document.createElement("details");
+      notes.className = "under-hood";
+      var summary = document.createElement("summary");
+      summary.textContent = "Under the hood";
+      notes.appendChild(summary);
+      var noteList = document.createElement("ul");
+      item.notes.forEach(function (text) {
+        var point = document.createElement("li");
+        point.textContent = text;
+        noteList.appendChild(point);
+      });
+      notes.appendChild(noteList);
+      body.appendChild(notes);
+    }
+
     card.appendChild(body);
     return card;
   }
@@ -334,6 +366,97 @@
   }
 
   renderProjects();
+
+  var skillMap = {
+    "C#": ["irely", "accenture", "chatbot", "library"],
+    ".NET": ["irely", "accenture", "chatbot", "library"],
+    ".NET Core": ["accenture"],
+    ".NET Framework": ["irely"],
+    "ASP.NET Web API": ["irely"],
+    "Entity Framework": ["irely"],
+    "T-SQL": ["irely"],
+    "SQL Server": ["irely", "eclaro"],
+    "Ext JS": ["irely"],
+    "Sencha": ["irely"],
+    "DevExpress": ["irely"],
+    "Angular": ["accenture"],
+    "JavaScript": ["irely", "accenture"],
+    "HTML": ["irely", "accenture", "chatbot", "library"],
+    "CSS": ["irely", "accenture", "chatbot", "library"],
+    "Azure DevOps": ["irely", "accenture"],
+    "Azure App Services": ["accenture"],
+    "Azure Functions": ["accenture"],
+    "Git": ["irely", "chatbot", "library"],
+    "Liquibase": ["irely"],
+    "SSDT": ["irely"]
+  };
+
+  var activeSkill = "";
+  var skillButtons = Array.prototype.slice.call(document.querySelectorAll("[data-skill]"));
+  var skillFilter = document.querySelector("[data-skill-filter]");
+  var skillFilterLabel = document.querySelector("[data-skill-filter-label]");
+  var skillClear = document.querySelector("[data-skill-clear]");
+
+  function skillTargets() {
+    return Array.prototype.slice.call(document.querySelectorAll("[data-skill-target]"));
+  }
+
+  function applySkill(skill) {
+    activeSkill = skill || "";
+    var matches = activeSkill ? skillMap[activeSkill] || [] : [];
+    skillButtons.forEach(function (button) {
+      var on = button.getAttribute("data-skill") === activeSkill;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    skillTargets().forEach(function (node) {
+      var id = node.getAttribute("data-skill-target");
+      var match = !activeSkill || matches.indexOf(id) !== -1;
+      node.classList.toggle("is-match", !!activeSkill && match);
+      node.classList.toggle("is-dim", !!activeSkill && !match);
+    });
+    if (skillFilter && skillFilterLabel) {
+      if (activeSkill) {
+        skillFilter.hidden = false;
+        skillFilterLabel.textContent = "Filtering by " + activeSkill + " · ";
+      } else {
+        skillFilter.hidden = true;
+        skillFilterLabel.textContent = "";
+      }
+    }
+    say(activeSkill ? "Filtering by " + activeSkill : "Skill filter cleared");
+  }
+
+  skillButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var skill = button.getAttribute("data-skill");
+      applySkill(activeSkill === skill ? "" : skill);
+    });
+  });
+
+  if (skillClear) {
+    skillClear.addEventListener("click", function () {
+      applySkill("");
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && activeSkill && !(lightbox && lightbox.open)) applySkill("");
+  });
+
+  var printOpened = [];
+  window.addEventListener("beforeprint", function () {
+    printOpened = [];
+    document.querySelectorAll("details.under-hood").forEach(function (node) {
+      if (!node.open) {
+        node.open = true;
+        printOpened.push(node);
+      }
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    printOpened.forEach(function (node) { node.open = false; });
+    printOpened = [];
+  });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {

@@ -86,7 +86,7 @@
       </div>
     </section>
 
-    <section id="irely" class="role reveal">
+    <section id="irely" class="role reveal" data-skill-target="irely">
       <div class="frame">
         <header class="role-head">
           <div class="role-copy">
@@ -102,7 +102,7 @@
       </div>
     </section>
 
-    <section id="accenture" class="role reveal">
+    <section id="accenture" class="role reveal" data-skill-target="accenture">
       <div class="frame">
         <header class="role-head">
           <div class="role-copy">
@@ -118,7 +118,7 @@
       </div>
     </section>
 
-    <section id="eclaro" class="role reveal">
+    <section id="eclaro" class="role reveal" data-skill-target="eclaro">
       <div class="frame">
         <header class="role-head">
           <div class="role-copy">
@@ -137,29 +137,33 @@
     <section id="skills" class="band reveal">
       <div class="frame">
         <h2>Skills</h2>
-        <ul class="tags">
-          <li>C#</li>
-          <li>.NET</li>
-          <li>.NET Core</li>
-          <li>.NET Framework</li>
-          <li>ASP.NET Web API</li>
-          <li>Entity Framework</li>
-          <li>T-SQL</li>
-          <li>SQL Server</li>
-          <li>Ext JS</li>
-          <li>Sencha</li>
-          <li>DevExpress</li>
-          <li>Angular</li>
-          <li>JavaScript</li>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>Azure DevOps</li>
-          <li>Azure App Services</li>
-          <li>Azure Functions</li>
-          <li>Git</li>
-          <li>Liquibase</li>
-          <li>SSDT</li>
+        <ul class="tags" data-skill-list>
+          <li><button type="button" class="skill-pill" data-skill="C#" aria-pressed="false">C#</button></li>
+          <li><button type="button" class="skill-pill" data-skill=".NET" aria-pressed="false">.NET</button></li>
+          <li><button type="button" class="skill-pill" data-skill=".NET Core" aria-pressed="false">.NET Core</button></li>
+          <li><button type="button" class="skill-pill" data-skill=".NET Framework" aria-pressed="false">.NET Framework</button></li>
+          <li><button type="button" class="skill-pill" data-skill="ASP.NET Web API" aria-pressed="false">ASP.NET Web API</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Entity Framework" aria-pressed="false">Entity Framework</button></li>
+          <li><button type="button" class="skill-pill" data-skill="T-SQL" aria-pressed="false">T-SQL</button></li>
+          <li><button type="button" class="skill-pill" data-skill="SQL Server" aria-pressed="false">SQL Server</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Ext JS" aria-pressed="false">Ext JS</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Sencha" aria-pressed="false">Sencha</button></li>
+          <li><button type="button" class="skill-pill" data-skill="DevExpress" aria-pressed="false">DevExpress</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Angular" aria-pressed="false">Angular</button></li>
+          <li><button type="button" class="skill-pill" data-skill="JavaScript" aria-pressed="false">JavaScript</button></li>
+          <li><button type="button" class="skill-pill" data-skill="HTML" aria-pressed="false">HTML</button></li>
+          <li><button type="button" class="skill-pill" data-skill="CSS" aria-pressed="false">CSS</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Azure DevOps" aria-pressed="false">Azure DevOps</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Azure App Services" aria-pressed="false">Azure App Services</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Azure Functions" aria-pressed="false">Azure Functions</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Git" aria-pressed="false">Git</button></li>
+          <li><button type="button" class="skill-pill" data-skill="Liquibase" aria-pressed="false">Liquibase</button></li>
+          <li><button type="button" class="skill-pill" data-skill="SSDT" aria-pressed="false">SSDT</button></li>
         </ul>
+        <p class="skill-filter" data-skill-filter hidden>
+          <span data-skill-filter-label></span>
+          <button type="button" class="skill-clear" data-skill-clear>Clear</button>
+        </p>
       </div>
     </section>
 
