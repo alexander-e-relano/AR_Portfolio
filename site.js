@@ -16,7 +16,7 @@
       },
       highlights: [
         "A chat with Mr. Poopybutthole that recommends movies and series and shares sourced trivia and memes.",
-        "A catalog of 763 titles from TVmaze, Wikidata, and Wikipedia, refreshed weekly by a C# builder through GitHub Actions.",
+        "A catalog of 760+ titles from TVmaze, Wikidata, and Wikipedia, refreshed weekly by a C# builder through GitHub Actions.",
         "Optional Gemini answers rephrase the grounded results and fall back to rules, plus rating and language filters, a spoiler-safe quiz, and a browser watchlist."
       ],
       tags: ["C#", ".NET", "Blazor WebAssembly", "GitHub Actions", "GitHub Pages", "TVmaze", "Wikidata", "Wikipedia", "Gemini API"],
