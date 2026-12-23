@@ -59,6 +59,34 @@
         { label: "Live demo", href: "https://alexander-e-relano.github.io/AR_Library_Management_System/" },
         { label: "Source", href: "https://github.com/alexander-e-relano/AR_Library_Management_System" }
       ]
+    },
+    {
+      id: "weather",
+      title: "AR Weather",
+      line: "A zero-cost .NET 10 Blazor WebAssembly weather app with live Open-Meteo forecasts, a 48-hour chart, RainViewer radar, MET Norway fallback, historical comparison, coastal marine data, reorderable cards, and offline PWA support.",
+      href: "https://alexander-e-relano.github.io/AR_Weather_Dashboard/",
+      image: {
+        src: "assets/ar-weather-dashboard.webp",
+        alt: "AR Weather dashboard for Manila, with current conditions, the next 48 hours, and the forecast chart.",
+        width: 1280,
+        height: 800
+      },
+      highlights: [
+        "Live forecasts from Open-Meteo, with a 48-hour chart and RainViewer radar.",
+        "MET Norway is the automatic fallback, with historical comparison and coastal marine data.",
+        "Dashboard cards can be reordered, and the installable PWA keeps a short offline cache."
+      ],
+      tags: ["C#", ".NET 10", "Blazor WebAssembly", "xUnit", "GitHub Actions", "GitHub Pages"],
+      notes: [
+        "The Blazor WebAssembly app runs in the browser and calls Open-Meteo directly, with MET Norway as the automatic fallback when that forecast fails.",
+        "RainViewer radar tiles render on a Leaflet map.",
+        "localStorage keeps the offline forecast cache and the dashboard card order.",
+        "104 xUnit tests run in GitHub Actions before the static GitHub Pages deploy."
+      ],
+      links: [
+        { label: "Live demo", href: "https://alexander-e-relano.github.io/AR_Weather_Dashboard/" },
+        { label: "Source", href: "https://github.com/alexander-e-relano/AR_Weather_Dashboard" }
+      ]
     }
   ];
 
@@ -368,8 +396,9 @@
   renderProjects();
 
   var skillMap = {
-    "C#": ["irely", "accenture", "chatbot", "library"],
-    ".NET": ["irely", "accenture", "chatbot", "library"],
+    "C#": ["irely", "accenture", "chatbot", "library", "weather"],
+    ".NET": ["irely", "accenture", "chatbot", "library", "weather"],
+    ".NET 10": ["chatbot", "library", "weather"],
     ".NET Core": ["accenture"],
     ".NET Framework": ["irely"],
     "ASP.NET Web API": ["irely"],
@@ -380,13 +409,17 @@
     "Sencha": ["irely"],
     "DevExpress": ["irely"],
     "Angular": ["accenture"],
-    "JavaScript": ["irely", "accenture"],
-    "HTML": ["irely", "accenture", "chatbot", "library"],
-    "CSS": ["irely", "accenture", "chatbot", "library"],
+    "Blazor WebAssembly": ["chatbot", "library", "weather"],
+    "xUnit": ["chatbot", "library", "weather"],
+    "JavaScript": ["irely", "accenture", "weather"],
+    "HTML": ["irely", "accenture", "chatbot", "library", "weather"],
+    "CSS": ["irely", "accenture", "chatbot", "library", "weather"],
     "Azure DevOps": ["irely", "accenture"],
     "Azure App Services": ["accenture"],
     "Azure Functions": ["accenture"],
-    "Git": ["irely", "chatbot", "library"],
+    "Git": ["irely", "chatbot", "library", "weather"],
+    "GitHub Actions": ["chatbot", "library", "weather"],
+    "GitHub Pages": ["chatbot", "library", "weather"],
     "Liquibase": ["irely"],
     "SSDT": ["irely"]
   };
